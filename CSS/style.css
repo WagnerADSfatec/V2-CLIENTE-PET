@@ -1,0 +1,380 @@
+/*Inicio-Administração-Client/PETS*/
+
+/*Inicio-importação das fontes usadas*/
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600&family=Roboto&family=Source+Code+Pro&family=Open+Sans&display=swap');
+/*Fim-importação das fontes usadas*/
+
+/* Inicio do geral*/
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Montserrat', 'Roboto', 'Open Sans';
+}
+/********************************************************************************************/
+:root {
+  --color_01: #233BD1;
+  --color_02: #FFF37A;
+  --color_03: #ffffff;
+  --color_04: #000000;
+}
+/* Fim do geral*/
+
+/* Inicio do navbar*/
+.navbar {
+  background-color: var(--color_01); 
+}
+.navbar .container-fluid {
+  position: relative;
+}
+/********************************************************************************************/
+.navbar-brand {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  font-weight: bold;
+  color: var(--color_03);
+}
+.navbar-brand:hover {
+  color: var(--color_02);
+}
+/********************************************************************************************/
+.navbar-toggler {
+  border-color: var(--color_03); 
+}
+.navbar-toggler-icon {
+  background-image: url("data:image/svg+xml;charset=utf8,%3Csvg viewBox='0 0 30 30' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath stroke='white' stroke-width='2' stroke-linecap='round' stroke-miterlimit='10' d='M4 7h22M4 15h22M4 23h22'/%3E%3C/svg%3E");
+}
+.navbar-toggler:hover {
+  background-color: var(--color_03);
+}
+.navbar-toggler:hover .navbar-toggler-icon {
+  filter: brightness(0);
+}
+/********************************************************************************************/
+.offcanvas{
+    background-color: var(--color_01);
+}
+.offcanvas-title {
+color: var(--color_03);
+font-weight: 900;
+}
+/********************************************************************************************/
+.nav-link {
+color: var(--color_03);
+  transition: color 0.3s ease;
+}
+.nav-link:hover {
+  color: var(--color_02);
+}
+/* Fim do navbar*/
+
+/* Inicio do body*/
+body{
+    padding-top: 56px;
+}
+/* Fim do body*/
+
+/* Inicio do header*/
+.header-content {
+  display: flex;
+  flex-direction: column;
+  align-items: right;
+  gap: 20px;
+}
+/********************************************************************************************/
+.logo-section {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+}
+.logo {
+  width: 50px;
+  height: auto;
+  margin-top: 25px;
+}
+/********************************************************************************************/
+.titulo1 {
+  font-family: var(--font-title);
+  font-size: 2rem;
+  font-weight: 600;
+  letter-spacing: 1px;
+  padding-top: 50px;
+  font-weight: 900;
+  color: var(--color_01);
+}
+/* Fim do header*/
+
+/* Inicio do main*/
+main{
+  padding-bottom: 70px;
+}
+/********************************************************************************************/
+.search-filter-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+    max-width: 900px;
+    margin: 20px auto;
+}
+
+.search-container {
+    position: relative;
+    flex: 1;
+}
+
+.search-input {
+    width: 100%;
+    padding: 10px 40px 10px 15px;
+    border: 2px solid var(--color_01);
+    border-radius: 25px;
+    font-size: 16px;
+    outline: none;
+    transition: border-color 0.3s;
+}
+
+.search-input:focus {
+    border-color: var(--color_02);
+}
+
+.search-icon {
+    position: absolute;
+    right: 15px;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 18px;
+    color: var(--color_01);
+    pointer-events: none;
+}
+
+/********************************************************************************************/
+
+.filter-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 20px;
+      background-color: var(--color_01);
+      border-radius: 20px;
+      color: var(--color_03);
+      cursor: pointer;
+      font-size: 20px;
+      font-weight: 600;
+      transition: all 0.3s ease;
+      position: relative;
+    }
+
+    .filter-btn svg {
+      width: 20px;
+      height: 20px;
+      fill: currentColor;
+      transition: fill 0.3s ease;
+    }
+
+    .filter-btn:hover {
+      background-color: var(--color_03);
+      border: 2px solid var(--color_01);
+      color: var(--color_01);
+    }
+/********************************************************************************************/
+.dropdown {
+  position: relative;
+  display: inline-block;
+}
+
+.dropdown input[type="checkbox"] {
+  display: none;
+}
+
+/* Menu fechado por padrão */
+.dropdown-menu {
+  display: none;
+  position: absolute;
+  top: 110%;
+  left: 0;
+  background-color: var(--color_03);
+  border: 2px solid var(--color_01);
+  border-radius: 6px;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15);
+  min-width: 200px;
+  z-index: 100;
+  overflow: hidden;
+}
+
+/* Exibe o menu quando o checkbox está marcado */
+.dropdown input[type="checkbox"]:checked ~ .dropdown-menu {
+  display: block;
+}
+
+/* Botão ativo */
+.dropdown input[type="checkbox"]:checked + label.filter-btn {
+  background-color: var(--color_03);
+  color: var(--color_01);
+  border: 2px solid var(--color_01);
+}
+
+/* Cabeçalho do menu */
+.dropdown-menu-header {
+  background-color: var(--color_03);
+  font-weight: 900;
+  font-size: large;
+  padding: 12px 14px;
+  border-bottom: 4px solid var(--color_01);
+  color: var(--color_01);
+}
+
+/* Itens do menu */
+.dropdown-menu label {
+  display: block;
+  padding: 2px 2px;
+  cursor: pointer;
+  transition: background 0.2s, color 0.2s;
+  color: var(--color_01);
+}
+
+.dropdown-menu label:hover {
+  background-color: var(--color_03);
+}
+
+.dropdown-menu input[type="checkbox"] {
+  display: none;
+}
+
+/* Item selecionado */
+.dropdown-menu input[type="checkbox"]:checked + span {
+  background-color: var(--color_01);
+  color: var(--color_03);
+  display: block;
+  padding: 10px 14px;
+  border-radius: 0;
+}
+
+/* Texto do item */
+.dropdown-menu label span {
+  display: block;
+  padding: 10px 14px;
+  border-radius: 0;
+}
+/********************************************************************************************/
+.negrito{
+  color: var(--color_01);       
+  font-weight: bold;     
+}
+.negrito2{
+  color: var(--color_01);       
+  font-weight: bold;   
+}
+.linha-dupla {
+  display: grid;
+  grid-template-columns: 1fr 1fr; 
+  gap: 10px; 
+  margin-bottom: 10px;
+}
+.linha-dupla p {
+  margin: 0;
+}
+/********************************************************************************************/
+.custom-card {
+    border: 1px solid var(--color_01); 
+    border-radius: 15px;
+    padding: 30px;
+    background-color: var(--color_03);
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.25);
+    transition: box-shadow 0.3s ease, transform 0.3s ease;
+}
+.custom-card img {
+    max-width: 100%;
+    height: auto;
+    border-radius: 12px;
+}
+/********************************************************************************************/
+.titulo2 {
+    font-size: 2rem;
+    font-weight: 900;
+    color: var(--color_01);
+    font-family: var(--font-title);
+}
+/********************************************************************************************/
+.info p {
+    font-size: 1rem;
+    margin-bottom: 10px;
+    color: var(--color_04);
+    line-height: 1.5;
+}
+/********************************************************************************************/
+/* Fim do main*/
+
+/* Inicio-responsividade*/
+@media (max-width: 1200px) {
+  .titulo1,
+  .titulo2 {
+    text-align: center;
+  }
+  .dropdown-menu {
+    min-width: 100%;         
+    left: 0;                 
+    right: 0;                 
+    font-size: 16px;         
+  }
+
+  .dropdown-menu label span {
+    padding: 8px 12px;        
+  }
+
+  .header-content{
+    padding-left: 50px;
+  }
+}
+/********************************************************************************************/
+@media (max-width: 768px) {
+
+  .custom-card {
+    padding: 40px;
+  }
+
+  .info p {
+    font-size: 0.95rem;
+  }
+
+  .col-md-4 {
+    text-align: center;
+  }
+}
+/********************************************************************************************/
+@media (max-width: 576px) {
+.dropdown-menu {
+    min-width: 100%;       
+    left: 0;               
+    right: 0;                 
+    font-size: 14px;          
+  }
+
+  .dropdown-menu label span {
+    padding: 8px 12px;       
+  }
+
+  .header-content{
+    padding-left: 50px;
+  }
+  .custom-card {
+    padding: 60px;
+    margin: 20px;
+  }
+  .search-filter-container {
+    max-width: 90%;
+  }
+
+  .search-input {
+    font-size: 14px;
+  }
+
+  .search-icon {
+    font-size: 16px;
+  }
+}
+/* Fim-responsividade*/
+
+/*Fim-Administração-Client/PETS*/
+
+
